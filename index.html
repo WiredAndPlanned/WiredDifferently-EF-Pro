@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href='data:application/json,{"name":"Wired Differently — EF Pro","short_name":"EF Pro","start_url":".","display":"standalone","background_color":"%23F4F2FA","theme_color":"%238B7BE8","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%238B7BE8%27/%3E%3Cstop offset=%271%27 stop-color=%27%23B9A6F0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27512%27 height=%27512%27 rx=%27130%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27112%27 fill=%27none%27 stroke=%27white%27 stroke-width=%2730%27 stroke-linecap=%27round%27 stroke-dasharray=%27440 700%27 transform=%27rotate(-90 256 256)%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}'>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EF Pro">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%238B7BE8%27/%3E%3Cstop offset=%271%27 stop-color=%27%23B9A6F0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27512%27 height=%27512%27 rx=%27130%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27112%27 fill=%27none%27 stroke=%27white%27 stroke-width=%2730%27 stroke-linecap=%27round%27 stroke-dasharray=%27440 700%27 transform=%27rotate(-90 256 256)%27/%3E%3C/svg%3E">
+<title>Wired Differently — EF Professional Edition</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   WIRED DIFFERENTLY — design system
+   Calm · premium · low cognitive load · native-feel
+═══════════════════════════════════════════════════════════ */
+:root{
+  /* — Calm lavender / ink core palette — */
+  --violet:#8B7BE8; --violet-deep:#6F5FD6; --violet-soft:#EDE9FB; --violet-mist:#F6F3FD;
+  --ink:#2A2740; --ink2:#5A5570; --ink3:#928DA8; --ink4:#C4BFD6;
+
+  /* — Gentle accent hues (one per function family) — */
+  --calm:#7FB5A6;   --calm-soft:#E6F2EF;     /* grounding / reset */
+  --warm:#E8A87C;   --warm-soft:#FBEEE4;     /* energy / body */
+  --rose:#D99BB5;   --rose-soft:#F8ECF1;     /* emotion */
+  --sky:#8FB3D9;    --sky-soft:#EAF1F9;      /* focus / time */
+  --gold:#D9C07F;   --gold-soft:#F7F1E0;     /* wins / done */
+
+  /* — Surfaces (LIGHT) — */
+  --bg:#F4F2FA; --bg2:#FBFAFE;
+  --card:#FFFFFF; --card2:#F8F6FD;
+  --hair:rgba(60,50,110,.06);
+  --shadow-sm:0 2px 8px rgba(70,55,130,.05);
+  --shadow:0 6px 22px rgba(70,55,130,.08),0 1px 3px rgba(70,55,130,.04);
+  --shadow-lg:0 14px 44px rgba(70,55,130,.14),0 4px 12px rgba(70,55,130,.06);
+  --shadow-violet:0 10px 30px rgba(123,107,232,.32);
+  --nav-bg:rgba(251,250,254,.78);
+  --grad:linear-gradient(135deg,#8B7BE8,#B9A6F0);
+  --grad-calm:linear-gradient(135deg,#FBFAFE,#F1EDFB);
+
+  /* — Spacing scale (8pt, generous) — */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px; --s9:56px;
+  --r-sm:14px; --r:20px; --r-lg:28px; --r-xl:36px; --r-pill:999px;
+  --nav-h:80px;
+
+  /* — Springs — */
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"]{
+  --violet:#A294F0; --violet-deep:#8B7BE8; --violet-soft:#2B2547; --violet-mist:#211C3A;
+  --ink:#F1EFFA; --ink2:#C7C2E0; --ink3:#8E88A8; --ink4:#56506E;
+  --calm-soft:#15302B; --warm-soft:#332217; --rose-soft:#31202A; --sky-soft:#19283A; --gold-soft:#302A18;
+  --bg:#100D1E; --bg2:#16122A; --card:#1B1733; --card2:#221C3D;
+  --hair:rgba(255,255,255,.06);
+  --shadow-sm:0 2px 8px rgba(0,0,0,.3);
+  --shadow:0 6px 22px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3);
+  --shadow-lg:0 14px 44px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.4);
+  --nav-bg:rgba(22,18,42,.8);
+  --grad-calm:linear-gradient(135deg,#1B1733,#241D42);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);overflow:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background .5s var(--ease),color .5s var(--ease);
+  letter-spacing:-.01em;
+}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:0 auto;position:relative;background:var(--bg)}
+
+/* ── TOP BAR ── */
+#topbar{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + var(--s5)) var(--s6) var(--s3);flex-shrink:0;position:relative;z-index:5}
+#brand{display:flex;align-items:center;gap:var(--s3);min-width:0}
+#brand-logo{width:40px;height:40px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-violet);flex-shrink:0}
+#brand-logo svg{width:22px;height:22px}
+#brand-name{font-size:16px;font-weight:750;letter-spacing:-.3px;line-height:1.05;min-width:0}
+#brand-name small{display:block;font-size:10.5px;font-weight:550;color:var(--ink3);letter-spacing:.1px;margin-top:2px}
+.top-btn{width:44px;height:44px;border-radius:14px;border:none;background:var(--card);box-shadow:var(--shadow-sm);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:transform .35s var(--spring),background .4s;color:var(--ink)}
+.top-btn:active{transform:scale(.85)}
+
+/* ── SCREENS ── */
+#screens{flex:1;overflow:hidden;position:relative}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:var(--s2) var(--s6) calc(var(--nav-h) + var(--s7));display:none;-webkit-overflow-scrolling:touch}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block;animation:enter .5s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* stagger children for a lively feel */
+.screen.active > *{animation:rise .55s var(--ease) backwards}
+.screen.active > *:nth-child(1){animation-delay:.02s}
+.screen.active > *:nth-child(2){animation-delay:.07s}
+.screen.active > *:nth-child(3){animation-delay:.12s}
+.screen.active > *:nth-child(4){animation-delay:.17s}
+.screen.active > *:nth-child(5){animation-delay:.22s}
+.screen.active > *:nth-child(6){animation-delay:.27s}
+.screen.active > *:nth-child(n+7){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TYPOGRAPHY / HEADERS ── */
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--violet);margin:var(--s4) 0 var(--s2)}
+.display{font-size:34px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;margin-bottom:var(--s6)}
+.h-page{margin:var(--s2) 0 var(--s6)}
+.h-page h1{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.08}
+.h-page p{font-size:14.5px;font-weight:550;color:var(--ink3);margin-top:var(--s2);line-height:1.4}
+
+/* ── CARDS (soft, no borders) ── */
+.card{background:var(--card);border-radius:var(--r-lg);padding:var(--s6);box-shadow:var(--shadow);margin-bottom:var(--s4)}
+.card-lg{padding:var(--s7)}
+.card-soft{background:var(--card2);box-shadow:none}
+.card-title{font-size:13px;font-weight:750;letter-spacing:.1px;color:var(--ink2);margin-bottom:var(--s4);display:flex;align-items:center;gap:var(--s2)}
+.section{font-size:12.5px;font-weight:750;letter-spacing:.3px;text-transform:uppercase;color:var(--ink3);margin:var(--s7) var(--s2) var(--s4)}
+
+/* ── THE ONE THING (hero) ── */
+.hero{background:var(--grad);border-radius:var(--r-xl);padding:var(--s7) var(--s6);color:#fff;box-shadow:var(--shadow-violet);position:relative;overflow:hidden;margin-bottom:var(--s5)}
+.hero::after{content:"";position:absolute;top:-40%;right:-20%;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero-label{font-size:12.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;opacity:.85;margin-bottom:var(--s3);position:relative}
+.hero-value{font-size:23px;font-weight:750;line-height:1.25;letter-spacing:-.4px;position:relative;min-height:30px}
+.hero-empty{font-size:20px;font-weight:650;opacity:.7;position:relative}
+.hero-cta{margin-top:var(--s5);position:relative}
+
+/* ── BUTTONS ── */
+.btn{width:100%;border:none;border-radius:var(--r);padding:17px;font-size:16px;font-weight:750;font-family:inherit;cursor:pointer;transition:transform .3s var(--spring),filter .3s,box-shadow .3s;color:#fff;letter-spacing:-.1px}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--grad);box-shadow:var(--shadow-violet)}
+.btn-on-hero{background:rgba(255,255,255,.22);backdrop-filter:blur(10px);box-shadow:none}
+.btn-soft{background:var(--violet-soft);color:var(--violet-deep);box-shadow:none}
+.btn-ghost{background:transparent;color:var(--ink3);box-shadow:none;font-weight:650}
+.btn-sm{width:auto;padding:11px 18px;font-size:14px;border-radius:var(--r-sm)}
+
+/* ── INPUTS ── */
+.field{margin-bottom:var(--s5)}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:var(--s3);letter-spacing:0}
+.input,.ta,.select{width:100%;border:none;background:var(--card2);color:var(--ink);border-radius:var(--r);padding:16px 18px;font-size:16px;font-family:inherit;font-weight:600;outline:none;transition:box-shadow .3s var(--ease),background .3s}
+.input::placeholder,.ta::placeholder{color:var(--ink4);font-weight:550}
+.input:focus,.ta:focus,.select:focus{box-shadow:0 0 0 3px var(--violet-soft);background:var(--card)}
+.ta{resize:none;min-height:120px;line-height:1.55}
+.ta-lg{min-height:180px}
+.field-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+
+/* ── LIST ROWS (airy) ── */
+.row{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) 0}
+.row + .row{border-top:1px solid var(--hair)}
+.row-main{flex:1;min-width:0}
+.row-title{font-size:16px;font-weight:650;letter-spacing:-.2px;line-height:1.3}
+.row-sub{font-size:13px;font-weight:550;color:var(--ink3);margin-top:3px}
+.check{width:30px;height:30px;border-radius:11px;border:2px solid var(--ink4);background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .35s var(--spring)}
+.check svg{width:16px;height:16px;stroke:#fff;stroke-width:3.5;fill:none;opacity:0;transform:scale(.5);transition:all .3s var(--spring)}
+.check.on{background:var(--violet);border-color:var(--violet)}
+.check.on svg{opacity:1;transform:scale(1)}
+.del{width:34px;height:34px;border-radius:11px;border:none;background:transparent;color:var(--ink4);cursor:pointer;font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.del:active{transform:scale(.8);color:var(--rose)}
+
+/* ── STAT TILES ── */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-bottom:var(--s5)}
+.tile{background:var(--card);border-radius:var(--r-lg);padding:var(--s6);box-shadow:var(--shadow);cursor:pointer;transition:transform .3s var(--spring)}
+.tile:active{transform:scale(.97)}
+.tile-ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:var(--s4)}
+.tile-val{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+.tile-lbl{font-size:13px;font-weight:600;color:var(--ink3);margin-top:var(--s2)}
+
+/* ── PROGRESS RING ── */
+.ring-wrap{display:flex;align-items:center;justify-content:center;position:relative}
+.ring{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--card2);stroke-width:11}
+.ring-fg{fill:none;stroke:var(--violet);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease)}
+.ring-center{position:absolute;text-align:center}
+.ring-num{font-size:30px;font-weight:800;letter-spacing:-1px}
+.ring-lbl{font-size:12px;font-weight:600;color:var(--ink3);margin-top:2px}
+
+/* ── BAR ── */
+.bar{height:10px;border-radius:var(--r-pill);background:var(--card2);overflow:hidden;margin-top:var(--s3)}
+.bar-fill{height:100%;border-radius:var(--r-pill);background:var(--grad);transition:width .9s var(--ease)}
+
+/* ── CHIPS / SEGMENTED ── */
+.seg{display:flex;background:var(--card2);border-radius:var(--r);padding:5px;gap:4px;margin-bottom:var(--s5)}
+.seg-btn{flex:1;border:none;background:transparent;color:var(--ink3);font-size:13.5px;font-weight:700;padding:11px;border-radius:var(--r-sm);cursor:pointer;font-family:inherit;transition:all .35s var(--ease)}
+.seg-btn.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{padding:9px 15px;border-radius:var(--r-pill);font-size:13.5px;font-weight:700;border:none;cursor:pointer;background:var(--card2);color:var(--ink2);font-family:inherit;transition:all .3s var(--spring)}
+.chip.on{background:var(--violet);color:#fff;transform:scale(1.04)}
+.chip:active{transform:scale(.94)}
+
+/* ── EMPTY STATES (warm) ── */
+.empty{text-align:center;padding:var(--s9) var(--s6)}
+.empty-art{width:84px;height:84px;border-radius:26px;background:var(--grad-calm);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto var(--s5);box-shadow:var(--shadow-sm)}
+.empty-t{font-size:18px;font-weight:750;color:var(--ink);margin-bottom:var(--s2);letter-spacing:-.3px}
+.empty-s{font-size:14.5px;font-weight:550;color:var(--ink3);line-height:1.5;max-width:260px;margin:0 auto}
+
+/* ── EMOTION / MOOD SCALE ── */
+.scale{display:flex;gap:var(--s2);justify-content:space-between}
+.scale-opt{flex:1;aspect-ratio:1;border-radius:var(--r);border:none;background:var(--card2);cursor:pointer;font-size:30px;display:flex;align-items:center;justify-content:center;transition:all .35s var(--spring)}
+.scale-opt.on{background:var(--violet-soft);transform:scale(1.1);box-shadow:var(--shadow-sm)}
+
+/* ── FAB ── */
+.fab{position:absolute;right:var(--s6);bottom:calc(var(--nav-h) + var(--s5));width:62px;height:62px;border-radius:21px;border:none;background:var(--grad);color:#fff;cursor:pointer;box-shadow:var(--shadow-violet);display:none;align-items:center;justify-content:center;z-index:20;transition:transform .4s var(--spring)}
+.fab:active{transform:scale(.88) rotate(90deg)}
+.fab svg{width:28px;height:28px;stroke:#fff;stroke-width:2.5;fill:none}
+
+/* ── BOTTOM NAV ── */
+#nav{position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;background:var(--nav-bg);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);z-index:15}
+.nav-item{flex:1;border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink4);font-family:inherit;transition:color .35s;padding-top:var(--s3)}
+.nav-ic{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.nav-ic svg{width:25px;height:25px;stroke:currentColor;stroke-width:2;fill:none;transition:transform .4s var(--spring)}
+.nav-lbl{font-size:10.5px;font-weight:700;letter-spacing:.1px}
+.nav-item.on{color:var(--violet)}
+.nav-item.on .nav-ic svg{transform:translateY(-3px) scale(1.12)}
+
+/* ── SHEET ── */
+.sheet-ov{position:fixed;inset:0;background:rgba(30,22,60,.42);backdrop-filter:blur(6px);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet-ov.open{display:flex;animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:var(--s3) var(--s6) calc(env(safe-area-inset-bottom,0px) + var(--s7));max-height:92vh;overflow-y:auto;animation:rise-sheet .5s var(--ease)}
+.sheet::-webkit-scrollbar{display:none}
+@keyframes rise-sheet{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.grip{width:44px;height:5px;border-radius:3px;background:var(--ink4);margin:var(--s2) auto var(--s6);opacity:.5}
+.sheet-title{font-size:23px;font-weight:800;letter-spacing:-.6px;margin-bottom:var(--s6)}
+
+/* ── GUIDED FLOW (overwhelm reset) ── */
+.guided{text-align:center;padding:var(--s6) 0}
+.guided-step{font-size:13px;font-weight:700;color:var(--violet);letter-spacing:.4px;text-transform:uppercase;margin-bottom:var(--s4)}
+.guided-q{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin-bottom:var(--s7)}
+.guided-dots{display:flex;gap:var(--s2);justify-content:center;margin-top:var(--s7)}
+.gdot{width:8px;height:8px;border-radius:50%;background:var(--ink4);transition:all .4s var(--spring)}
+.gdot.on{background:var(--violet);width:24px;border-radius:4px}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--s5));left:50%;transform:translateX(-50%) translateY(-20px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:var(--r-pill);font-size:14px;font-weight:700;z-index:90;opacity:0;transition:all .4s var(--spring);pointer-events:none;box-shadow:var(--shadow-lg)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── MISC ── */
+.kv{display:flex;justify-content:space-between;align-items:center;padding:var(--s4) 0;font-size:15px}
+.kv + .kv{border-top:1px solid var(--hair)}
+.kv-k{font-weight:600;color:var(--ink2)}
+.kv-v{font-weight:750}
+.note{font-size:13.5px;font-weight:550;color:var(--ink3);line-height:1.55}
+.pill-tag{display:inline-block;padding:5px 12px;border-radius:var(--r-pill);font-size:12px;font-weight:700}
+.fade-in{animation:rise .5s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.pop{animation:pop .45s var(--spring)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+@keyframes breathe{0%,100%{transform:scale(.78)}45%,55%{transform:scale(1.12)}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="topbar">
+    <div id="brand">
+      <div id="brand-logo"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 60" transform="rotate(-90 12 12)"/></svg></div>
+      <div id="brand-name">Wired Differently<small>professional edition · built for your brain</small></div>
+    </div>
+    <button class="top-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <div id="screens">
+    <div class="screen active" id="s-today"></div>
+    <div class="screen" id="s-brain"></div>
+    <div class="screen" id="s-focus"></div>
+    <div class="screen" id="s-decompose"></div>
+    <div class="screen" id="s-time"></div>
+    <div class="screen" id="s-weekly"></div>
+    <div class="screen" id="s-waiting"></div>
+    <div class="screen" id="s-reset"></div>
+    <div class="screen" id="s-done"></div>
+    <div class="screen" id="s-energy"></div>
+    <div class="screen" id="s-impulse"></div>
+    <div class="screen" id="s-habit"></div>
+    <div class="screen" id="s-emotion"></div>
+    <div class="screen" id="s-projects"></div>
+    <div class="screen" id="s-patterns"></div>
+    <div class="screen" id="s-meetings"></div>
+    <div class="screen" id="s-priorities"></div>
+    <div class="screen" id="s-email"></div>
+    <div class="screen" id="s-oneonone"></div>
+    <div class="screen" id="s-careergoals"></div>
+    <div class="screen" id="s-boundaries"></div>
+    <div class="screen" id="s-settings"></div>
+    <div class="screen" id="s-more"></div>
+  </div>
+
+  <button class="fab" id="fab-main" onclick="fabAction()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+  <nav id="nav">
+    <button class="nav-item on" data-s="today" onclick="nav('today',this)">
+      <span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <span class="nav-lbl">Today</span>
+    </button>
+    <button class="nav-item" data-s="brain" onclick="nav('brain',this)">
+      <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 0"/></svg></span>
+      <span class="nav-lbl">Capture</span>
+    </button>
+    <button class="nav-item" data-s="reset" onclick="nav('reset',this)">
+      <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg></span>
+      <span class="nav-lbl">Reset</span>
+    </button>
+    <button class="nav-item" data-s="more" onclick="nav('more',this)">
+      <span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>
+      <span class="nav-lbl">More</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast">Saved</div>
+</div>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   WIRED DIFFERENTLY — Executive Function Planner
+   Calm, offline, private. Saved on-device only.
+═══════════════════════════════════════════════════════════ */
+const Store=(()=>{ let mem={}; const KEY='wired_differently_ef_v1';
+  return{ load(){try{const r=localStorage.getItem(KEY);if(r)mem=JSON.parse(r);}catch(e){}return mem;},
+    save(){try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}, set(d){mem=d;this.save();} };})();
+
+function seed(){
+  return {
+    theme:'light',
+    name:'',
+    today:{ date:'', oneThing:'', firstStep:'', feeling:'', done:false },
+    log:[],            /* daily history: {date, oneThing, done} */
+    brain:[],          /* {text, ts, sent} */
+    focus:{ task:'', why:'', steps:[] },  /* current focus task */
+    decompose:{ task:'', steps:[] },      /* {text, done} */
+    time:[],           /* {task, est, actual} */
+    weekly:{ priority:'', protect:'', no:'', selfcare:'' },
+    waiting:[],        /* {what, who, since, status} */
+    done:[],           /* {text, ts, cat} */
+    energy:{},         /* {'YYYY-MM-DD': {am, mid, pm, eve}} */
+    impulse:[],        /* {what, emotion, waited, ts} */
+    habits:[ {name:'', anchor:'', days:[false,false,false,false,false,false,false]},
+             {name:'', anchor:'', days:[false,false,false,false,false,false,false]},
+             {name:'', anchor:'', days:[false,false,false,false,false,false,false]} ],
+    emotion:[],        /* {date, feeling, energy, note} */
+    projects:[],       /* {name, status, next, energy} */
+    patterns:[],       /* weekly: {wk, focus, energy, mood, note} */
+    /* Professional Edition */
+    meetings:[],       /* {title, when, goal, points, actions, done} */
+    priorities:[],     /* {text, quadrant} q1..q4 */
+    email:[],          /* {subject, action} Do/Delegate/Defer/Delete */
+    oneonone:[],       /* {date, person, points, followups} */
+    careergoals:[],    /* {title, why, pct, status} */
+    boundaries:[],     /* {situation, script, used} */
+  };
+}
+let D=seed();
+const WK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DN=['M','T','W','T','F','S','S'];
+
+function persist(){ Store.set(D); toast('Saved'); }
+let toastTimer=null;
+function toast(msg){ const t=document.getElementById('toast'); if(!t)return; t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1100); }
+
+/* tab registry for More + routing */
+const TABS=[
+  {id:'today',    name:'Today',          emoji:'🎯', sub:'Your one thing',          grp:'focus'},
+  {id:'brain',    name:'Brain Dump',     emoji:'🧠', sub:'Empty your head',         grp:'focus'},
+  {id:'focus',    name:'Focus',          emoji:'🔍', sub:'Start the task',          grp:'focus'},
+  {id:'decompose',name:'Task Breaker',   emoji:'🧩', sub:'Big task → tiny steps',   grp:'focus'},
+  {id:'time',     name:'Time Sense',     emoji:'⏱️', sub:'Guess vs reality',        grp:'focus'},
+  {id:'weekly',   name:'My Week',        emoji:'📅', sub:'One priority, protected',  grp:'focus'},
+  {id:'waiting',  name:'Waiting On',     emoji:'⏳', sub:'Nothing slips away',       grp:'track'},
+  {id:'reset',    name:'Overwhelm Reset',emoji:'🌊', sub:'When it\u2019s too much',  grp:'care'},
+  {id:'done',     name:'Done List',      emoji:'✨', sub:'Proof you showed up',      grp:'care'},
+  {id:'energy',   name:'Energy',         emoji:'🔋', sub:'Find your peak hours',     grp:'track'},
+  {id:'impulse',  name:'Impulse Pause',  emoji:'🛑', sub:'Sleep on it first',        grp:'care'},
+  {id:'habit',    name:'Habit Anchor',   emoji:'⚓', sub:'Just three, stacked',      grp:'track'},
+  {id:'emotion',  name:'Check-in',       emoji:'💗', sub:'Name it to tame it',       grp:'care'},
+  {id:'projects', name:'Projects',       emoji:'🗂️', sub:'All in one place',         grp:'track'},
+  {id:'patterns', name:'Patterns',       emoji:'📈', sub:'Spot your rhythm',         grp:'track'},
+  {id:'meetings',   name:'Meeting Prep',    emoji:'📋', sub:'In ready, out clear',       grp:'work'},
+  {id:'priorities', name:'Work Priorities', emoji:'🎯', sub:'Urgent vs important',        grp:'work'},
+  {id:'email',      name:'Email Triage',    emoji:'📥', sub:'Do, delegate, defer, delete',grp:'work'},
+  {id:'oneonone',   name:'1-on-1 Notes',    emoji:'🤝', sub:'Never blank in a 1:1',       grp:'work'},
+  {id:'careergoals',name:'Career Goals',    emoji:'📈', sub:'Grow on purpose',            grp:'work'},
+  {id:'boundaries', name:'Work Boundaries', emoji:'🛡️', sub:'Scripts to say no',     grp:'work'},
+  {id:'settings', name:'Settings',       emoji:'⚙️', sub:'Make it yours',            grp:'sys'},
+];
+
+/* helpers */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function check(){return '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';}
+function pageHead(id){const t=TABS.find(x=>x.id===id);return `<div class="h-page"><h1>${t.name}</h1><p>${t.sub}</p></div>`;}
+function empty(emoji,t,s){return `<div class="empty"><div class="empty-art">${emoji}</div><div class="empty-t">${t}</div><div class="empty-s">${s}</div></div>`;}
+
+/* sheets */
+function openSheet(id){document.getElementById(id).classList.add('open');}
+function closeSheet(id){document.getElementById(id).classList.remove('open');}
+
+/* theme */
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';}
+function toggleTheme(){D.theme=(D.theme==='dark')?'light':'dark';applyTheme(D.theme);persist();}
+
+/* nav */
+let curScreen='today';
+const FAB_TABS={brain:'focusBrainInput',waiting:'sheetWaiting',done:'sheetDone',impulse:'sheetImpulse',projects:'sheetProject',time:'sheetTime',meetings:'sheetMeeting',priorities:'sheetPriority',email:'sheetEmail',oneonone:'sheetOneOnOne',careergoals:'sheetCareerGoal',boundaries:'sheetBoundary'};
+function setFab(name){const f=document.getElementById('fab-main');f.style.display=FAB_TABS[name]?'flex':'none';}
+function fabAction(){const fn=FAB_TABS[curScreen];if(fn&&window[fn])window[fn]();}
+function nav(name,btn){
+  if(name==='more')renderMore();
+  const R={today:renderToday,brain:renderBrain,focus:renderFocus,decompose:renderDecompose,time:renderTime,
+    weekly:renderWeekly,waiting:renderWaiting,reset:renderReset,done:renderDone,energy:renderEnergy,
+    impulse:renderImpulse,habit:renderHabit,emotion:renderEmotion,projects:renderProjects,patterns:renderPatterns,meetings:renderMeetings,priorities:renderPriorities,email:renderEmail,oneonone:renderOneOnOne,careergoals:renderCareerGoals,boundaries:renderBoundaries,settings:renderSettings};
+  if(R[name])R[name]();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('on'));
+  const target=document.getElementById('s-'+name);
+  if(target){target.classList.add('active');target.scrollTop=0;}
+  const mainNav=['today','brain','reset','more'];
+  const navName=mainNav.includes(name)?name:'more';
+  const nb=document.querySelector('.nav-item[data-s="'+navName+'"]');
+  if(nb)nb.classList.add('on');
+  curScreen=name; setFab(name);
+}
+
+function deepMerge(base,over){
+  const out=Array.isArray(base)?base.slice():Object.assign({},base);
+  for(const k in over){
+    if(over[k]&&typeof over[k]==='object'&&!Array.isArray(over[k])&&typeof base[k]==='object'&&!Array.isArray(base[k])) out[k]=deepMerge(base[k],over[k]);
+    else out[k]=over[k];
+  } return out;
+}
+function renderAll(){
+  renderToday();renderBrain();renderFocus();renderDecompose();renderTime();renderWeekly();
+  renderWaiting();renderReset();renderDone();renderEnergy();renderImpulse();renderHabit();
+  renderEmotion();renderProjects();renderPatterns();
+  renderMeetings();renderPriorities();renderEmail();renderOneOnOne();renderCareerGoals();renderBoundaries();
+  renderSettings();
+}
+
+/* ═══════════ TODAY ═══════════ */
+function renderToday(){
+  const now=new Date(), h=now.getHours();
+  const greet=h<12?'Morning':h<17?'Afternoon':'Evening';
+  const name=D.name||'';
+  const t=D.today;
+  if(t.date!==todayISO()){ /* new day: archive yesterday, soft reset */
+    if(t.date&&t.oneThing) D.log.unshift({date:t.date,oneThing:t.oneThing,done:t.done});
+    D.today={date:todayISO(),oneThing:'',firstStep:'',feeling:'',done:false}; Store.save();
+  }
+  const hasOne=!!D.today.oneThing;
+  const feelings=['😌 Calm','😰 Anxious','🪫 Low','🌀 Scattered','🔥 Motivated','😶 Flat'];
+  document.getElementById('s-today').innerHTML=`
+    <div class="eyebrow">${now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div>
+    <div class="display">${greet}${name?',<br>'+esc(name):''} ✨</div>
+
+    <div class="hero">
+      <div class="hero-label">My one thing today</div>
+      ${hasOne
+        ? `<div class="hero-value">${esc(D.today.oneThing)}</div>
+           ${D.today.firstStep?`<div style="margin-top:14px;font-size:15px;font-weight:600;opacity:.9;position:relative">↳ first step: ${esc(D.today.firstStep)}</div>`:''}
+           <div class="hero-cta"><button class="btn ${D.today.done?'btn-on-hero':'btn-on-hero'}" onclick="toggleToday()">${D.today.done?'✓ Done — nice work':'Mark as done'}</button></div>`
+        : `<div class="hero-empty">What\u2019s the one thing that would make today feel like a win?</div>
+           <div class="hero-cta"><button class="btn btn-on-hero" onclick="sheetOneThing()">Set my one thing</button></div>`}
+    </div>
+
+    <div class="tiles">
+      <div class="tile" onclick="nav('brain')">
+        <div class="tile-ic" style="background:var(--violet-soft)">🧠</div>
+        <div class="tile-val">${D.brain.length}</div>
+        <div class="tile-lbl">In your head</div>
+      </div>
+      <div class="tile" onclick="nav('done')">
+        <div class="tile-ic" style="background:var(--gold-soft)">✨</div>
+        <div class="tile-val">${D.done.filter(x=>x.ts&&new Date(x.ts).toDateString()===now.toDateString()).length}</div>
+        <div class="tile-lbl">Done today</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">How are you arriving today?</div>
+      <div class="chips">
+        ${feelings.map(f=>`<button class="chip ${D.today.feeling===f?'on':''}" onclick="setFeeling('${f}')">${f}</button>`).join('')}
+      </div>
+    </div>
+
+    <button class="btn btn-soft" onclick="nav('reset')">🌊 Feeling overwhelmed? Start a reset</button>
+  `;
+}
+function sheetOneThing(){ document.getElementById('ot-thing').value=D.today.oneThing||''; document.getElementById('ot-step').value=D.today.firstStep||''; openSheet('sheet-onething'); }
+function saveOneThing(){ D.today.oneThing=document.getElementById('ot-thing').value.trim(); D.today.firstStep=document.getElementById('ot-step').value.trim(); D.today.date=todayISO(); persist(); closeSheet('sheet-onething'); renderToday(); }
+function toggleToday(){ D.today.done=!D.today.done; persist(); renderToday(); if(D.today.done)burst(); }
+function setFeeling(f){ D.today.feeling=(D.today.feeling===f?'':f); persist(); renderToday(); }
+
+/* tiny confetti-free celebration: pop the hero */
+function burst(){ const h=document.querySelector('#s-today .hero'); if(h){h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');} toast('One thing done 🎉'); }
+
+/* ═══════════ BRAIN DUMP ═══════════ */
+function renderBrain(){
+  document.getElementById('s-brain').innerHTML=`
+    ${pageHead('brain')}
+    <div class="card card-lg">
+      <textarea class="ta ta-lg" id="brain-in" placeholder="Let it all out…&#10;&#10;A task, a worry, a half-thought, a random idea. No order needed. Just empty your head onto the page."></textarea>
+      <button class="btn btn-primary" style="margin-top:var(--s4)" onclick="addBrain()">Add to the pile</button>
+    </div>
+    ${D.brain.length
+      ? `<div class="section">${D.brain.length} thought${D.brain.length>1?'s':''} captured</div>` +
+        D.brain.map((b,i)=>`
+        <div class="card fade-in" style="display:flex;gap:var(--s4);align-items:flex-start">
+          <div style="flex:1"><div style="font-size:16px;font-weight:600;line-height:1.5">${esc(b.text)}</div>
+          <div class="row-sub" style="margin-top:8px">${new Date(b.ts).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div></div>
+          <button class="del" onclick="delBrain(${i})">✕</button>
+        </div>`).join('')
+      : empty('🧠','Your head is clear','Whenever thoughts pile up, come here and let them out. No structure required.')}
+  `;
+}
+function focusBrainInput(){ const el=document.getElementById('brain-in'); if(el)el.focus(); }
+function addBrain(){ const el=document.getElementById('brain-in'); const t=(el?el.value:'').trim(); if(!t){if(el)el.focus();return;} D.brain.unshift({text:t,ts:Date.now()}); persist(); renderBrain(); }
+function delBrain(i){ D.brain.splice(i,1); persist(); renderBrain(); }
+
+/* ═══════════ FOCUS ═══════════ */
+function renderFocus(){
+  const f=D.focus;
+  const hasTask=!!f.task;
+  const total=f.steps.length, done=f.steps.filter(s=>s.done).length;
+  document.getElementById('s-focus').innerHTML=`
+    ${pageHead('focus')}
+    ${hasTask?`
+      <div class="card card-lg">
+        <div class="card-title">Focusing on</div>
+        <div style="font-size:22px;font-weight:750;letter-spacing:-.4px;line-height:1.25">${esc(f.task)}</div>
+        ${f.why?`<div class="note" style="margin-top:10px">Why it matters: ${esc(f.why)}</div>`:''}
+        ${total?`<div class="bar"><div class="bar-fill" style="width:${Math.round(done/total*100)}%"></div></div>
+          <div class="row-sub" style="margin-top:10px;text-align:center">${done} of ${total} steps</div>`:''}
+      </div>
+      ${total?`<div class="card">${f.steps.map((s,i)=>`
+        <div class="row"><button class="check ${s.done?'on':''}" onclick="toggleFocusStep(${i})">${check()}</button>
+        <div class="row-main"><div class="row-title" style="${s.done?'color:var(--ink3);text-decoration:line-through':''}">${esc(s.text)}</div></div></div>`).join('')}
+        <button class="btn btn-soft" style="margin-top:var(--s4)" onclick="addFocusStep()">+ Add a step</button></div>`
+        :`<button class="btn btn-soft" onclick="addFocusStep()">+ Break it into steps</button>`}
+      <button class="btn btn-ghost" style="margin-top:var(--s3)" onclick="clearFocus()">Choose a different task</button>
+    `:`
+      <div class="card card-lg" style="text-align:center">
+        <div class="empty-art" style="margin-bottom:var(--s5)">🔍</div>
+        <div class="empty-t">One task. Full attention.</div>
+        <div class="empty-s" style="margin-bottom:var(--s6)">Pick the single thing you\u2019ll focus on right now. Everything else can wait.</div>
+        <button class="btn btn-primary" onclick="sheetFocus()">Choose my focus</button>
+      </div>
+    `}
+  `;
+}
+function sheetFocus(){ document.getElementById('fc-task').value=D.focus.task||''; document.getElementById('fc-why').value=D.focus.why||''; openSheet('sheet-focus'); }
+function saveFocus(){ D.focus.task=document.getElementById('fc-task').value.trim(); D.focus.why=document.getElementById('fc-why').value.trim(); persist(); closeSheet('sheet-focus'); renderFocus(); }
+function addFocusStep(){ const s=prompt('Next tiny step:'); if(s&&s.trim()){D.focus.steps.push({text:s.trim(),done:false});persist();renderFocus();} }
+function toggleFocusStep(i){ D.focus.steps[i].done=!D.focus.steps[i].done; persist(); renderFocus(); }
+function clearFocus(){ D.focus={task:'',why:'',steps:[]}; persist(); renderFocus(); }
+
+/* ═══════════ TASK BREAKER ═══════════ */
+function renderDecompose(){
+  const d=D.decompose; const total=d.steps.length, done=d.steps.filter(s=>s.done).length;
+  document.getElementById('s-decompose').innerHTML=`
+    ${pageHead('decompose')}
+    <div class="card card-lg">
+      <div class="field" style="margin:0"><label>The task that feels too big</label>
+      <input class="input" id="dc-task" placeholder="e.g. Write the report" value="${esc(d.task)}" onchange="setDecTask(this.value)"></div>
+    </div>
+    ${d.task?`
+      <div class="section">Tiny steps</div>
+      ${total?`<div class="card">${d.steps.map((s,i)=>`
+        <div class="row"><button class="check ${s.done?'on':''}" onclick="toggleDecStep(${i})">${check()}</button>
+        <div class="row-main"><div class="row-title" style="${s.done?'color:var(--ink3);text-decoration:line-through':''}">${esc(s.text)}</div></div>
+        <button class="del" onclick="delDecStep(${i})">✕</button></div>`).join('')}
+        ${total?`<div class="bar"><div class="bar-fill" style="width:${Math.round(done/total*100)}%"></div></div>`:''}
+        </div>`:''}
+      <div class="card"><div class="field" style="margin:0">
+        <input class="input" id="dc-step" placeholder="+ Add a step so small it feels easy" onkeydown="if(event.key==='Enter')addDecStep()">
+      </div></div>
+      <div class="note" style="text-align:center;padding:0 var(--s4)">If a step still feels heavy, break it down again. There\u2019s no step too small.</div>
+    `:empty('🧩','Big tasks shrink when split','Name the task above, then turn it into steps so small your brain can\u2019t say no.')}
+  `;
+}
+function setDecTask(v){ D.decompose.task=v; persist(); renderDecompose(); }
+function addDecStep(){ const el=document.getElementById('dc-step'); const v=el.value.trim(); if(!v)return; D.decompose.steps.push({text:v,done:false}); persist(); renderDecompose(); }
+function toggleDecStep(i){ D.decompose.steps[i].done=!D.decompose.steps[i].done; persist(); renderDecompose(); }
+function delDecStep(i){ D.decompose.steps.splice(i,1); persist(); renderDecompose(); }
+
+/* ═══════════ TIME SENSE ═══════════ */
+function renderTime(){
+  const rows=D.time;
+  const withBoth=rows.filter(r=>r.est&&r.actual);
+  const avgRatio=withBoth.length?(withBoth.reduce((s,r)=>s+r.actual/r.est,0)/withBoth.length):0;
+  document.getElementById('s-time').innerHTML=`
+    ${pageHead('time')}
+    ${withBoth.length?`
+      <div class="card card-lg" style="text-align:center">
+        <div class="card-title" style="justify-content:center">Your time reality check</div>
+        <div style="font-size:44px;font-weight:850;letter-spacing:-1.5px;color:var(--violet)">${avgRatio.toFixed(1)}×</div>
+        <div class="note" style="margin-top:6px">Things take about ${avgRatio.toFixed(1)}× longer than you guess.<br>${avgRatio>1.2?'Try adding a buffer next time.':'You\u2019re estimating well.'}</div>
+      </div>`:''}
+    ${rows.length?`<div class="card">${rows.map((r,i)=>{
+      const ratio=r.est&&r.actual?(r.actual/r.est):null;
+      return `<div class="row"><div class="row-main"><div class="row-title">${esc(r.task)}</div>
+      <div class="row-sub">guessed ${r.est||'—'}m · actual ${r.actual||'—'}m${ratio?` · <span style="color:var(--violet);font-weight:700">${ratio.toFixed(1)}×</span>`:''}</div></div>
+      <button class="del" onclick="delTime(${i})">✕</button></div>`;}).join('')}</div>`
+      :empty('⏱️','Time blindness is real','Log what you guess a task will take, then what it actually took. Your brain learns the gap.')}
+  `;
+}
+function sheetTime(){ openSheet('sheet-time'); }
+function addTime(){ const task=document.getElementById('tm-task').value.trim(); if(!task)return; D.time.unshift({task,est:Number(document.getElementById('tm-est').value)||0,actual:Number(document.getElementById('tm-act').value)||0}); persist(); document.getElementById('tm-task').value='';document.getElementById('tm-est').value='';document.getElementById('tm-act').value=''; closeSheet('sheet-time'); renderTime(); }
+function delTime(i){ D.time.splice(i,1); persist(); renderTime(); }
+
+/* ═══════════ MY WEEK ═══════════ */
+function renderWeekly(){
+  const w=D.weekly;
+  const fields=[
+    {k:'priority',ic:'🎯',label:'My one priority this week',ph:'The thing that matters most'},
+    {k:'protect',ic:'🛡️',label:'Time I\u2019m protecting',ph:'For deep, focused work'},
+    {k:'no',ic:'🚫',label:'What I\u2019m saying no to',ph:'To protect my energy'},
+    {k:'selfcare',ic:'💗',label:'My non-negotiable',ph:'One thing just for me'},
+  ];
+  document.getElementById('s-weekly').innerHTML=`
+    ${pageHead('weekly')}
+    ${fields.map(f=>`
+      <div class="card">
+        <div class="card-title">${f.ic} ${f.label}</div>
+        <input class="input" placeholder="${f.ph}" value="${esc(w[f.k])}" onchange="setWeekly('${f.k}',this.value)">
+      </div>`).join('')}
+    <div class="note" style="text-align:center;padding:0 var(--s4)">A calm week isn\u2019t an empty one. It\u2019s one with clear priorities and protected edges.</div>
+  `;
+}
+function setWeekly(k,v){ D.weekly[k]=v; persist(); }
+
+/* ═══════════ WAITING ON ═══════════ */
+function renderWaiting(){
+  const w=D.waiting;
+  document.getElementById('s-waiting').innerHTML=`
+    ${pageHead('waiting')}
+    ${w.length?`<div class="card">${w.map((x,i)=>`
+      <div class="row"><div class="tile-ic" style="width:40px;height:40px;margin:0;background:var(--sky-soft);font-size:18px">⏳</div>
+      <div class="row-main"><div class="row-title">${esc(x.what)}</div><div class="row-sub">${x.who?'from '+esc(x.who):''}${x.since?' · since '+esc(x.since):''}</div></div>
+      <button class="del" onclick="delWaiting(${i})">✓</button></div>`).join('')}</div>`
+      :empty('⏳','Nothing falls through','Track what you\u2019re waiting on from others, so it never disappears from your mind.')}
+  `;
+}
+function sheetWaiting(){ document.getElementById('wt-since').value=todayISO(); openSheet('sheet-waiting'); }
+function addWaiting(){ const what=document.getElementById('wt-what').value.trim(); if(!what)return; D.waiting.push({what,who:document.getElementById('wt-who').value.trim(),since:document.getElementById('wt-since').value,status:'waiting'}); persist(); document.getElementById('wt-what').value='';document.getElementById('wt-who').value=''; closeSheet('sheet-waiting'); renderWaiting(); }
+function delWaiting(i){ D.waiting.splice(i,1); persist(); renderWaiting(); }
+
+/* ═══════════ OVERWHELM RESET (guided) ═══════════ */
+let resetStep=0;
+const RESET_FLOW=[
+  {step:'Step 1 · Notice',q:'Right now, what are you feeling?',type:'feeling'},
+  {step:'Step 2 · Breathe',q:'Let\u2019s take one slow breath together.',type:'breath'},
+  {step:'Step 3 · Empty',q:'Pour everything that\u2019s in your head into here.',type:'dump'},
+  {step:'Step 4 · Choose',q:'Of all of that — what\u2019s the one next thing?',type:'pick'},
+  {step:'You\u2019ve got this',q:'',type:'done'},
+];
+function renderReset(){
+  resetStep=0;
+  document.getElementById('s-reset').innerHTML=`<div id="reset-stage"></div>`;
+  renderResetStage();
+}
+function renderResetStage(){
+  const f=RESET_FLOW[resetStep];
+  const dots=RESET_FLOW.map((_,i)=>`<div class="gdot ${i===resetStep?'on':''}"></div>`).join('');
+  let body='';
+  if(f.type==='feeling'){
+    const opts=['😰 Overwhelmed','🌀 Scattered','😶 Frozen','😢 Tearful','😡 Frustrated','🫠 Burnt out'];
+    body=`<div class="chips" style="justify-content:center">${opts.map(o=>`<button class="chip" onclick="this.classList.toggle('on')">${o}</button>`).join('')}</div>
+      <button class="btn btn-primary" style="margin-top:var(--s7)" onclick="resetNext()">That\u2019s how I feel</button>`;
+  } else if(f.type==='breath'){
+    body=`<div class="ring-wrap" id="breath-ring" style="margin:var(--s5) 0"><div style="width:140px;height:140px;border-radius:50%;background:var(--grad);box-shadow:var(--shadow-violet);animation:breathe 8s var(--ease) infinite;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:750;font-size:17px" id="breath-orb">Breathe in…</div></div>
+      <button class="btn btn-primary" onclick="resetNext()">I feel a little calmer</button>`;
+  } else if(f.type==='dump'){
+    body=`<textarea class="ta ta-lg" id="reset-dump" placeholder="Everything. No order. Just out."></textarea>
+      <button class="btn btn-primary" style="margin-top:var(--s4)" onclick="resetSaveDump()">Okay, it\u2019s out</button>`;
+  } else if(f.type==='pick'){
+    body=`<input class="input" id="reset-pick" placeholder="Just one small thing…" style="text-align:center;font-size:18px">
+      <button class="btn btn-primary" style="margin-top:var(--s6)" onclick="resetFinish()">This is my next step</button>`;
+  } else if(f.type==='done'){
+    const pick=D.today.firstStep||'';
+    body=`<div class="empty-art" style="width:96px;height:96px;font-size:44px">🌿</div>
+      ${pick?`<div class="card card-soft" style="margin-top:var(--s5)"><div class="card-title" style="justify-content:center">Your next step</div><div style="font-size:19px;font-weight:750;text-align:center">${esc(pick)}</div></div>`:''}
+      <button class="btn btn-primary" style="margin-top:var(--s6)" onclick="nav('today')">Back to today</button>
+      <button class="btn btn-ghost" onclick="renderReset()">Run it again</button>`;
+  }
+  document.getElementById('reset-stage').innerHTML=`
+    <div class="guided">
+      <div class="guided-step">${f.step}</div>
+      ${f.q?`<div class="guided-q">${f.q}</div>`:''}
+      ${body}
+      <div class="guided-dots">${dots}</div>
+    </div>`;
+  if(f.type==='breath') startBreath();
+}
+function resetNext(){ resetStep=Math.min(resetStep+1,RESET_FLOW.length-1); renderResetStage(); }
+function resetSaveDump(){ const v=document.getElementById('reset-dump').value.trim(); if(v){v.split('\n').filter(x=>x.trim()).forEach(line=>D.brain.unshift({text:line.trim(),ts:Date.now()}));persist();} resetNext(); }
+function resetFinish(){ const v=document.getElementById('reset-pick').value.trim(); if(v){D.today.firstStep=v;D.today.date=todayISO();persist();} resetNext(); }
+let breathTimer=null;
+function startBreath(){
+  const orb=document.getElementById('breath-orb'); if(!orb)return;
+  const phases=[['Breathe in…',0],['Hold',4000],['Breathe out…',8000]];
+  clearInterval(breathTimer); let t=0;
+  const tick=()=>{ const p=(t%8000); orb.textContent = p<4000?'Breathe in…':'Breathe out…'; t+=4000; };
+  tick(); breathTimer=setInterval(tick,4000);
+}
+
+/* ═══════════ DONE LIST ═══════════ */
+function renderDone(){
+  const now=new Date();
+  const todayWins=D.done.filter(x=>x.ts&&new Date(x.ts).toDateString()===now.toDateString());
+  document.getElementById('s-done').innerHTML=`
+    ${pageHead('done')}
+    <div class="hero" style="background:linear-gradient(135deg,#D9C07F,#E8D9A8);box-shadow:0 10px 30px rgba(217,192,127,.35)">
+      <div class="hero-label" style="color:#5a4a1a">Done today</div>
+      <div class="hero-value" style="color:#3d3210;font-size:46px;font-weight:850">${todayWins.length}</div>
+      <div style="color:#5a4a1a;font-weight:600;position:relative;margin-top:4px">${todayWins.length===0?'Every win counts. Even the tiny ones.':todayWins.length<3?'Look at you go.':'You\u2019ve done so much today. 🌟'}</div>
+    </div>
+    <button class="btn btn-primary" onclick="sheetDone()">+ Log a win</button>
+    ${D.done.length?`<div class="section">Recently</div>${D.done.slice(0,40).map((x,i)=>`
+      <div class="card" style="display:flex;gap:var(--s4);align-items:center;padding:var(--s5) var(--s6)">
+        <div style="font-size:22px">✨</div>
+        <div style="flex:1"><div class="row-title">${esc(x.text)}</div><div class="row-sub">${new Date(x.ts).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</div></div>
+        <button class="del" onclick="delDone(${i})">✕</button>
+      </div>`).join('')}`
+      :`<div class="note" style="text-align:center;padding:var(--s6) var(--s5)">When that voice says you haven\u2019t done anything — come back and read this list. It\u2019s proof you did.</div>`}
+  `;
+}
+function sheetDone(){ openSheet('sheet-done'); setTimeout(()=>{const e=document.getElementById('dn-text');if(e)e.focus();},300); }
+function addDone(){ const t=document.getElementById('dn-text').value.trim(); if(!t)return; D.done.unshift({text:t,ts:Date.now()}); persist(); document.getElementById('dn-text').value=''; closeSheet('sheet-done'); renderDone(); burst2(); }
+function delDone(i){ D.done.splice(i,1); persist(); renderDone(); }
+function burst2(){ toast('Logged ✨'); }
+
+/* ═══════════ ENERGY ═══════════ */
+function renderEnergy(){
+  const today=todayISO();
+  const e=D.energy[today]||{am:0,mid:0,pm:0,eve:0};
+  const slots=[{k:'am',label:'Morning'},{k:'mid',label:'Midday'},{k:'pm',label:'Afternoon'},{k:'eve',label:'Evening'}];
+  /* compute averages across history for the insight */
+  const hist=Object.values(D.energy);
+  const avg=k=>{const v=hist.map(d=>d[k]).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length):0;};
+  const peaks=[{k:'am',l:'mornings',v:avg('am')},{k:'mid',l:'middays',v:avg('mid')},{k:'pm',l:'afternoons',v:avg('pm')},{k:'eve',l:'evenings',v:avg('eve')}].sort((a,b)=>b.v-a.v);
+  const topPeak=peaks[0].v>0?peaks[0].l:null;
+  document.getElementById('s-energy').innerHTML=`
+    ${pageHead('energy')}
+    ${topPeak?`<div class="card card-lg" style="text-align:center">
+      <div class="card-title" style="justify-content:center">Your pattern so far</div>
+      <div style="font-size:20px;font-weight:750;line-height:1.4">You focus best in the<br><span style="color:var(--violet)">${topPeak}</span> 🔋</div>
+      <div class="note" style="margin-top:8px">Try scheduling your hardest task then.</div>
+    </div>`:''}
+    <div class="card card-lg">
+      <div class="card-title">How\u2019s your energy right now?</div>
+      ${slots.map(s=>`
+        <div style="margin-bottom:var(--s5)">
+          <div class="row-sub" style="margin-bottom:8px;font-weight:700;color:var(--ink2)">${s.label}</div>
+          <div class="scale">${[1,2,3,4,5].map(n=>`<button class="scale-opt ${e[s.k]===n?'on':''}" style="font-size:15px;font-weight:800;color:${e[s.k]===n?'var(--violet-deep)':'var(--ink3)'}" onclick="setEnergy('${s.k}',${n})">${n}</button>`).join('')}</div>
+        </div>`).join('')}
+      <div class="note" style="text-align:center">1 = running on empty · 5 = sharp and focused</div>
+    </div>
+  `;
+}
+function setEnergy(k,n){ const today=todayISO(); if(!D.energy[today])D.energy[today]={am:0,mid:0,pm:0,eve:0}; D.energy[today][k]=n; persist(); renderEnergy(); }
+
+/* ═══════════ IMPULSE PAUSE ═══════════ */
+function renderImpulse(){
+  document.getElementById('s-impulse').innerHTML=`
+    ${pageHead('impulse')}
+    <div class="card card-lg" style="text-align:center">
+      <div class="empty-art">🛑</div>
+      <div class="empty-t">Caught an impulse?</div>
+      <div class="empty-s" style="margin-bottom:var(--s6)">Before you buy it, send it, or commit to it — park it here. Give it 24 hours.</div>
+      <button class="btn btn-primary" onclick="sheetImpulse()">Pause an impulse</button>
+    </div>
+    ${D.impulse.length?`<div class="section">On pause</div>${D.impulse.map((x,i)=>{
+      const hrs=Math.floor((Date.now()-x.ts)/3600000); const ready=hrs>=24;
+      return `<div class="card" style="display:flex;gap:var(--s4);align-items:center">
+        <div style="flex:1"><div class="row-title">${esc(x.what)}</div>
+        <div class="row-sub">${x.emotion?esc(x.emotion)+' · ':''}${ready?'<span style="color:var(--calm);font-weight:700">24h passed — still want it?</span>':hrs+'h ago · wait '+(24-hrs)+'h more'}</div></div>
+        <button class="del" onclick="delImpulse(${i})">✕</button></div>`;}).join('')}`:''}
+  `;
+}
+function sheetImpulse(){ openSheet('sheet-impulse'); }
+function addImpulse(){ const what=document.getElementById('im-what').value.trim(); if(!what)return; D.impulse.unshift({what,emotion:document.getElementById('im-emotion').value,ts:Date.now()}); persist(); document.getElementById('im-what').value=''; closeSheet('sheet-impulse'); renderImpulse(); }
+function delImpulse(i){ D.impulse.splice(i,1); persist(); renderImpulse(); }
+
+/* ═══════════ HABIT ANCHOR ═══════════ */
+function renderHabit(){
+  const todayIdx=(new Date().getDay()+6)%7;
+  const active=D.habits.filter(h=>h.name);
+  document.getElementById('s-habit').innerHTML=`
+    ${pageHead('habit')}
+    <div class="note" style="text-align:center;padding:0 var(--s4);margin-bottom:var(--s5)">Just three habits. Each one stacked onto something you already do. Tiny beats ambitious.</div>
+    ${D.habits.map((h,hi)=>`
+      <div class="card">
+        ${h.name?`
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+            <div style="flex:1"><div class="row-title" style="font-size:18px">${esc(h.name)}</div>
+            ${h.anchor?`<div class="row-sub" style="margin-top:4px">after I ${esc(h.anchor)}</div>`:''}</div>
+            <button class="del" onclick="clearHabit(${hi})">✕</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:6px;margin-top:var(--s5)">
+            ${WK.map((d,di)=>`<button onclick="toggleHabit(${hi},${di})" style="flex:1;aspect-ratio:1;border-radius:13px;border:none;cursor:pointer;background:${h.days[di]?'var(--violet)':'var(--card2)'};color:${h.days[di]?'#fff':'var(--ink4)'};font-size:12px;font-weight:800;transition:all .3s var(--spring);${di===todayIdx?'box-shadow:0 0 0 2px var(--violet-soft)':''}">${DN[di]}</button>`).join('')}
+          </div>
+          <div class="row-sub" style="text-align:center;margin-top:var(--s4)">${h.days.filter(Boolean).length} of 7 this week</div>
+        `:`
+          <button class="btn btn-soft" onclick="sheetHabit(${hi})">+ Set habit ${hi+1}</button>
+        `}
+      </div>`).join('')}
+  `;
+}
+function sheetHabit(hi){ document.getElementById('hb-idx').value=hi; document.getElementById('hb-name').value=''; document.getElementById('hb-anchor').value=''; openSheet('sheet-habit'); }
+function saveHabit(){ const hi=Number(document.getElementById('hb-idx').value); D.habits[hi].name=document.getElementById('hb-name').value.trim(); D.habits[hi].anchor=document.getElementById('hb-anchor').value.trim(); persist(); closeSheet('sheet-habit'); renderHabit(); }
+function toggleHabit(hi,di){ D.habits[hi].days[di]=!D.habits[hi].days[di]; persist(); renderHabit(); }
+function clearHabit(hi){ D.habits[hi]={name:'',anchor:'',days:[false,false,false,false,false,false,false]}; persist(); renderHabit(); }
+
+/* ═══════════ CHECK-IN ═══════════ */
+function renderEmotion(){
+  const today=todayISO();
+  const todayLog=D.emotion.find(m=>m.date===today);
+  const moods=['😞','😕','😐','🙂','😄'];
+  document.getElementById('s-emotion').innerHTML=`
+    ${pageHead('emotion')}
+    <div class="card card-lg">
+      <div class="card-title">How are you, really?</div>
+      <div class="scale">${moods.map((e,i)=>`<button class="scale-opt ${todayLog&&todayLog.feeling===i+1?'on':''}" onclick="setEmotion(${i+1})">${e}</button>`).join('')}</div>
+      <div class="field" style="margin-top:var(--s6)"><label>Anything you want to name?</label>
+      <textarea class="ta" id="emo-note" placeholder="Optional. Sometimes naming it is enough." onchange="setEmotionNote(this.value)">${todayLog?esc(todayLog.note||''):''}</textarea></div>
+    </div>
+    ${D.emotion.length>1?`<div class="card"><div class="card-title">Recent check-ins</div>${D.emotion.slice(0,10).map(m=>`<div class="kv"><span class="kv-k">${new Date(m.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span><span style="font-size:22px">${moods[m.feeling-1]||'·'}</span></div>`).join('')}</div>`:''}
+  `;
+}
+function getEmoToday(){ const today=todayISO(); let m=D.emotion.find(x=>x.date===today); if(!m){m={date:today,feeling:0,note:''};D.emotion.unshift(m);} return m; }
+function setEmotion(v){ getEmoToday().feeling=v; persist(); renderEmotion(); }
+function setEmotionNote(v){ getEmoToday().note=v; persist(); }
+
+/* ═══════════ PROJECTS ═══════════ */
+function renderProjects(){
+  const statusColor={'Active':'var(--calm)','Waiting':'var(--gold)','Someday':'var(--ink3)','Done':'var(--violet)'};
+  document.getElementById('s-projects').innerHTML=`
+    ${pageHead('projects')}
+    ${D.projects.length?D.projects.map((p,i)=>`
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+          <div style="flex:1"><div class="row-title" style="font-size:18px">${esc(p.name)}</div>
+          ${p.next?`<div class="row-sub" style="margin-top:4px">next: ${esc(p.next)}</div>`:''}</div>
+          <span class="pill-tag" style="background:var(--card2);color:${statusColor[p.status]||'var(--ink3)'}">${esc(p.status)}</span>
+        </div>
+        <button class="del" onclick="delProject(${i})" style="margin-top:var(--s2);margin-left:auto;display:block">✕</button>
+      </div>`).join('')
+      :empty('🗂️','Every project, visible','Out of sight is out of mind. Keep all your projects here so none get forgotten.')}
+  `;
+}
+function sheetProject(){ openSheet('sheet-project'); }
+function addProject(){ const name=document.getElementById('pj-name').value.trim(); if(!name)return; D.projects.push({name,status:document.getElementById('pj-status').value,next:document.getElementById('pj-next').value.trim()}); persist(); document.getElementById('pj-name').value='';document.getElementById('pj-next').value=''; closeSheet('sheet-project'); renderProjects(); }
+function delProject(i){ D.projects.splice(i,1); persist(); renderProjects(); }
+
+/* ═══════════ PATTERNS ═══════════ */
+function renderPatterns(){
+  /* derive a gentle weekly snapshot from existing data */
+  const now=new Date();
+  const wins=D.done.filter(x=>x.ts&&(now-x.ts)/864e5<7).length;
+  const captured=D.brain.length;
+  const habitDays=D.habits.reduce((s,h)=>s+h.days.filter(Boolean).length,0);
+  const energyDays=Object.keys(D.energy).length;
+  document.getElementById('s-patterns').innerHTML=`
+    ${pageHead('patterns')}
+    <div class="mini-grid">
+      <div class="tile"><div class="tile-ic" style="background:var(--gold-soft)">✨</div><div class="tile-val">${wins}</div><div class="tile-lbl">Wins this week</div></div>
+      <div class="tile"><div class="tile-ic" style="background:var(--violet-soft)">⚓</div><div class="tile-val">${habitDays}</div><div class="tile-lbl">Habit check-ins</div></div>
+      <div class="tile"><div class="tile-ic" style="background:var(--sky-soft)">🧠</div><div class="tile-val">${captured}</div><div class="tile-lbl">Thoughts captured</div></div>
+      <div class="tile"><div class="tile-ic" style="background:var(--calm-soft)">🔋</div><div class="tile-val">${energyDays}</div><div class="tile-lbl">Days tracked</div></div>
+    </div>
+    <div class="card card-lg" style="text-align:center">
+      <div class="empty-art">📈</div>
+      <div class="empty-t">Your rhythm builds over time</div>
+      <div class="empty-s">The more you use the app, the clearer your patterns become. Keep checking in — there\u2019s no streak to break, just gentle insight.</div>
+    </div>
+  `;
+}
+
+/* ═══════════ SETTINGS ═══════════ */
+function renderSettings(){
+  document.getElementById('s-settings').innerHTML=`
+    <div class="h-page"><h1>Settings</h1><p>Make it yours</p></div>
+    <div class="card">
+      <div class="field" style="margin:0"><label>What should we call you?</label>
+      <input class="input" value="${esc(D.name)}" placeholder="Your name" onchange="D.name=this.value;persist();renderToday()"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Your data</div>
+      <p class="note" style="margin-bottom:var(--s5)">Everything lives privately on this device. Nothing is uploaded, tracked, or shared. Ever.</p>
+      <button class="btn btn-soft" style="margin-bottom:var(--s3)" onclick="exportData()">Export a backup</button>
+      <button class="btn btn-soft" onclick="document.getElementById('imp').click()">Restore from backup</button>
+      <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(event)">
+    </div>
+    <div class="card">
+      <div class="card-title">Start fresh</div>
+      <button class="btn btn-ghost" style="color:var(--rose)" onclick="resetData()">Clear everything</button>
+    </div>
+    <div class="note" style="text-align:center;margin-top:var(--s5);line-height:1.7">Wired Differently<br>Executive Function Planner<br><span style="color:var(--ink4)">made with care, for brains that work a little differently 💜</span></div>
+  `;
+}
+function exportData(){ const b=new Blob([JSON.stringify(D,null,2)],{type:'application/json'}); const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='wired-differently-backup.json'; a.click(); URL.revokeObjectURL(u); }
+function importData(e){ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{try{D=deepMerge(seed(),JSON.parse(r.result));persist();applyTheme(D.theme);renderAll();nav('today');toast('Restored');}catch(err){toast('Could not read file');}}; r.readAsText(f); }
+function resetData(){ if(confirm('This clears everything on this device. Continue?')){ D=seed(); persist(); applyTheme('light'); renderAll(); nav('today'); } }
+
+/* ═══════════ MORE ═══════════ */
+function renderMore(){
+  const groups={focus:'Focus & plan',work:'Work tools',care:'When you need care',track:'Track & notice',sys:''};
+  let html=`<div class="h-page"><h1>Everything</h1><p>Fifteen calm tools, here when you need them</p></div>`;
+  Object.keys(groups).forEach(g=>{
+    const items=TABS.filter(t=>t.grp===g);
+    if(!items.length)return;
+    if(groups[g])html+=`<div class="section">${groups[g]}</div>`;
+    items.forEach(t=>{ html+=`
+      <div class="card" style="display:flex;align-items:center;gap:var(--s4);cursor:pointer;padding:var(--s5) var(--s6)" onclick="nav('${t.id}')">
+        <div style="width:48px;height:48px;border-radius:15px;background:var(--grad-calm);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">${t.emoji}</div>
+        <div style="flex:1"><div style="font-size:16.5px;font-weight:750;letter-spacing:-.3px">${t.name}</div><div class="row-sub">${t.sub}</div></div>
+        <div style="color:var(--ink4);font-size:20px">›</div>
+      </div>`; });
+  });
+  document.getElementById('s-more').innerHTML=html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PROFESSIONAL EDITION — extends the Core (same design system)
+═══════════════════════════════════════════════════════════ */
+
+/* ═══════════ MEETING PREP ═══════════ */
+function renderMeetings(){
+  const m=D.meetings;
+  document.getElementById('s-meetings').innerHTML=`
+    ${pageHead('meetings')}
+    ${m.length?m.map((x,i)=>`
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+          <div style="flex:1"><div class="row-title" style="font-size:18px">${esc(x.title)}</div>
+          ${x.when?`<div class="row-sub" style="margin-top:3px">${esc(x.when)}</div>`:''}</div>
+          <button class="del" onclick="delMeeting(${i})">✕</button>
+        </div>
+        ${x.goal?`<div class="card-soft" style="border-radius:var(--r);padding:var(--s4);margin-top:var(--s4)"><div class="row-sub" style="margin:0 0 4px">My goal for this</div><div style="font-size:15px;font-weight:650">${esc(x.goal)}</div></div>`:''}
+        ${x.points?`<div style="margin-top:var(--s4)"><div class="row-sub" style="margin-bottom:6px">Points to raise</div>${x.points.split('\n').filter(p=>p.trim()).map(p=>`<div style="display:flex;gap:9px;padding:5px 0;font-size:15px;font-weight:600"><span style="color:var(--violet)">•</span><span>${esc(p)}</span></div>`).join('')}</div>`:''}
+      </div>`).join('')
+      :empty('📋','Walk in ready, walk out clear','Prep before every meeting: your goal, your points. No more blanking or forgetting what mattered.')}
+  `;
+}
+function sheetMeeting(){ openSheet('sheet-meeting'); }
+function addMeeting(){ const title=document.getElementById('mt-title').value.trim(); if(!title)return;
+  D.meetings.unshift({title,when:document.getElementById('mt-when').value.trim(),goal:document.getElementById('mt-goal').value.trim(),points:document.getElementById('mt-points').value.trim()});
+  persist(); ['mt-title','mt-when','mt-goal','mt-points'].forEach(id=>document.getElementById(id).value=''); closeSheet('sheet-meeting'); renderMeetings(); }
+function delMeeting(i){ D.meetings.splice(i,1); persist(); renderMeetings(); }
+
+/* ═══════════ WORK PRIORITIES (Eisenhower) ═══════════ */
+function renderPriorities(){
+  const p=D.priorities;
+  const quads=[
+    {id:'q1',title:'Do first',sub:'Urgent + important',color:'var(--rose)',soft:'var(--rose-soft)'},
+    {id:'q2',title:'Schedule',sub:'Important, not urgent',color:'var(--calm)',soft:'var(--calm-soft)'},
+    {id:'q3',title:'Delegate',sub:'Urgent, not important',color:'var(--warm)',soft:'var(--warm-soft)'},
+    {id:'q4',title:'Drop',sub:'Neither',color:'var(--ink3)',soft:'var(--card2)'},
+  ];
+  document.getElementById('s-priorities').innerHTML=`
+    ${pageHead('priorities')}
+    <div class="note" style="text-align:center;padding:0 var(--s4);margin-bottom:var(--s5)">Not everything urgent is important. Sort your tasks and let the matrix decide what to do first.</div>
+    ${quads.map(q=>{const items=p.filter(x=>x.quadrant===q.id);return `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:${items.length?'var(--s4)':'0'}">
+          <div style="width:12px;height:12px;border-radius:4px;background:${q.color}"></div>
+          <div><div style="font-size:16px;font-weight:800;letter-spacing:-.3px">${q.title}</div><div class="row-sub" style="margin:0">${q.sub}</div></div>
+          <button class="btn-sm btn-soft" style="margin-left:auto;width:auto" onclick="quickPriority('${q.id}')">+ Add</button>
+        </div>
+        ${items.map(x=>{const idx=D.priorities.indexOf(x);return `<div class="row"><div class="row-main"><div class="row-title" style="font-size:15px">${esc(x.text)}</div></div><button class="del" onclick="delPriority(${idx})">✕</button></div>`;}).join('')}
+      </div>`;}).join('')}
+  `;
+}
+function quickPriority(q){ const t=prompt('Task:'); if(t&&t.trim()){D.priorities.push({text:t.trim(),quadrant:q});persist();renderPriorities();} }
+function sheetPriority(){ quickPriority('q1'); }
+function delPriority(i){ D.priorities.splice(i,1); persist(); renderPriorities(); }
+
+/* ═══════════ EMAIL TRIAGE ═══════════ */
+function renderEmail(){
+  const e=D.email;
+  const actions=[
+    {id:'Do',ic:'⚡',color:'var(--rose)',soft:'var(--rose-soft)',note:'Under 2 min — handle now'},
+    {id:'Delegate',ic:'🤝',color:'var(--warm)',soft:'var(--warm-soft)',note:'Someone else is better placed'},
+    {id:'Defer',ic:'📅',color:'var(--sky)',soft:'var(--sky-soft)',note:'Schedule a time for it'},
+    {id:'Delete',ic:'🗑️',color:'var(--ink3)',soft:'var(--card2)',note:'No action needed'},
+  ];
+  document.getElementById('s-email').innerHTML=`
+    ${pageHead('email')}
+    <div class="note" style="text-align:center;padding:0 var(--s4);margin-bottom:var(--s5)">An overflowing inbox is decision paralysis. For each email, pick one of four actions. That\u2019s it.</div>
+    ${actions.map(a=>{const items=e.filter(x=>x.action===a.id);return `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:${items.length?'var(--s4)':'0'}">
+          <div style="width:38px;height:38px;border-radius:12px;background:${a.soft};display:flex;align-items:center;justify-content:center;font-size:18px">${a.ic}</div>
+          <div style="flex:1"><div style="font-size:16px;font-weight:800;color:${a.color}">${a.id}</div><div class="row-sub" style="margin:0">${a.note}</div></div>
+          <button class="btn-sm btn-soft" style="width:auto" onclick="quickEmail('${a.id}')">+</button>
+        </div>
+        ${items.map(x=>{const idx=D.email.indexOf(x);return `<div class="row"><div class="row-main"><div class="row-title" style="font-size:15px">${esc(x.subject)}</div></div><button class="del" onclick="delEmail(${idx})">✓</button></div>`;}).join('')}
+      </div>`;}).join('')}
+  `;
+}
+function quickEmail(a){ const s=prompt('Email subject / sender:'); if(s&&s.trim()){D.email.push({subject:s.trim(),action:a});persist();renderEmail();} }
+function sheetEmail(){ quickEmail('Do'); }
+function delEmail(i){ D.email.splice(i,1); persist(); renderEmail(); }
+
+/* ═══════════ 1-ON-1 NOTES ═══════════ */
+function renderOneOnOne(){
+  const o=D.oneonone;
+  document.getElementById('s-oneonone').innerHTML=`
+    ${pageHead('oneonone')}
+    ${o.length?o.map((x,i)=>`
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+          <div style="flex:1"><div class="row-title" style="font-size:17px">${esc(x.person||'1-on-1')}</div>
+          <div class="row-sub" style="margin-top:2px">${x.date?new Date(x.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):''}</div></div>
+          <button class="del" onclick="delOneOnOne(${i})">✕</button>
+        </div>
+        ${x.points?`<div style="margin-top:var(--s4)"><div class="row-sub" style="margin-bottom:6px">Talking points</div>${x.points.split('\n').filter(p=>p.trim()).map(p=>`<div style="display:flex;gap:9px;padding:5px 0;font-size:15px;font-weight:600"><span style="color:var(--violet)">•</span><span>${esc(p)}</span></div>`).join('')}</div>`:''}
+        ${x.followups?`<div class="card-soft" style="border-radius:var(--r);padding:var(--s4);margin-top:var(--s4)"><div class="row-sub" style="margin:0 0 4px">Follow-ups</div><div style="font-size:15px;font-weight:600;line-height:1.5">${esc(x.followups)}</div></div>`:''}
+      </div>`).join('')
+      :empty('🤝','Never blank in a 1:1','Jot talking points before your next 1-on-1, and capture follow-ups after. Show up prepared every time.')}
+  `;
+}
+function sheetOneOnOne(){ document.getElementById('oo-date').value=todayISO(); openSheet('sheet-oneonone'); }
+function addOneOnOne(){ const person=document.getElementById('oo-person').value.trim(); if(!person&&!document.getElementById('oo-points').value.trim())return;
+  D.oneonone.unshift({date:document.getElementById('oo-date').value||todayISO(),person,points:document.getElementById('oo-points').value.trim(),followups:document.getElementById('oo-followups').value.trim()});
+  persist(); ['oo-person','oo-points','oo-followups'].forEach(id=>document.getElementById(id).value=''); closeSheet('sheet-oneonone'); renderOneOnOne(); }
+function delOneOnOne(i){ D.oneonone.splice(i,1); persist(); renderOneOnOne(); }
+
+/* ═══════════ CAREER GOALS ═══════════ */
+function renderCareerGoals(){
+  const g=D.careergoals;
+  document.getElementById('s-careergoals').innerHTML=`
+    ${pageHead('careergoals')}
+    ${g.length?g.map((x,i)=>`
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+          <div style="flex:1"><div class="row-title" style="font-size:17px">${esc(x.title)}</div>
+          ${x.why?`<div class="row-sub" style="margin-top:3px">${esc(x.why)}</div>`:''}</div>
+          <button class="del" onclick="delCareerGoal(${i})">✕</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:var(--s5)">
+          <input type="range" min="0" max="100" value="${x.pct||0}" style="flex:1;accent-color:var(--violet)" oninput="setCareerGoalPct(${i},this.value)">
+          <div style="font-weight:800;color:var(--violet);width:46px;text-align:right">${x.pct||0}%</div>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width:${x.pct||0}%"></div></div>
+      </div>`).join('')
+      :empty('📈','Grow on purpose','Set the skills and milestones you\u2019re working toward, so career growth doesn\u2019t happen by accident.')}
+  `;
+}
+function sheetCareerGoal(){ openSheet('sheet-careergoal'); }
+function addCareerGoal(){ const title=document.getElementById('cg-title').value.trim(); if(!title)return;
+  D.careergoals.push({title,why:document.getElementById('cg-why').value.trim(),pct:0,status:'Active'});
+  persist(); document.getElementById('cg-title').value='';document.getElementById('cg-why').value=''; closeSheet('sheet-careergoal'); renderCareerGoals(); }
+function setCareerGoalPct(i,v){ D.careergoals[i].pct=Number(v); persist(); renderCareerGoals(); }
+function delCareerGoal(i){ D.careergoals.splice(i,1); persist(); renderCareerGoals(); }
+
+/* ═══════════ WORK BOUNDARIES (standout) ═══════════ */
+const BOUNDARY_TEMPLATES=[
+  {situation:'Asked to take on extra work when full',script:'I\u2019d love to help, but I\u2019m at capacity with my current priorities. If this is urgent, can we look at what to deprioritise together?'},
+  {situation:'Pulled into a meeting with no agenda',script:'Happy to join — could you share the agenda or goal beforehand so I can prepare and we use the time well?'},
+  {situation:'Message after working hours',script:'Thanks for this — I\u2019ve seen it and will pick it up first thing tomorrow when I\u2019m back online.'},
+  {situation:'Unclear or shifting deadline',script:'To make sure I prioritise this correctly, when do you need it by? And is it higher priority than [current task]?'},
+  {situation:'Asked to decide on the spot',script:'I want to give you a proper answer rather than a rushed one — let me come back to you by [time].'},
+];
+function renderBoundaries(){
+  const b=D.boundaries;
+  document.getElementById('s-boundaries').innerHTML=`
+    ${pageHead('boundaries')}
+    <div class="card" style="background:var(--grad);color:#fff;box-shadow:var(--shadow-violet)">
+      <div style="font-size:16px;font-weight:750;line-height:1.45">Saying no is hard with rejection-sensitive dysphoria. So here are the words, ready to go. Tap any to copy.</div>
+    </div>
+    <div class="section">Ready-to-use scripts</div>
+    ${BOUNDARY_TEMPLATES.map((t,i)=>`
+      <div class="card" onclick="copyScript(${i})" style="cursor:pointer">
+        <div class="row-sub" style="margin:0 0 8px;font-weight:700;color:var(--ink2)">${esc(t.situation)}</div>
+        <div style="font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)">${esc(t.script)}</div>
+        <div style="margin-top:var(--s4);display:flex;align-items:center;gap:6px;color:var(--violet);font-size:13px;font-weight:750">📋 Tap to copy</div>
+      </div>`).join('')}
+    ${b.length?`<div class="section">Your saved scripts</div>${b.map((x,i)=>`
+      <div class="card" onclick="copySaved(${i})" style="cursor:pointer">
+        <div class="row-sub" style="margin:0 0 8px;font-weight:700;color:var(--ink2)">${esc(x.situation||'My script')}</div>
+        <div style="font-size:15px;font-weight:600;line-height:1.55">${esc(x.script)}</div>
+        <div style="margin-top:var(--s4);display:flex;align-items:center;justify-content:space-between"><span style="color:var(--violet);font-size:13px;font-weight:750">📋 Tap to copy</span><button class="del" onclick="event.stopPropagation();delBoundary(${i})">✕</button></div>
+      </div>`).join('')}`:''}
+    <button class="btn btn-soft" style="margin-top:var(--s4)" onclick="sheetBoundary()">+ Save my own script</button>
+  `;
+}
+function copyText(t){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('Copied ✓'),()=>toast('Copy failed'));}else{toast('Copied ✓');} }
+function copyScript(i){ copyText(BOUNDARY_TEMPLATES[i].script); }
+function copySaved(i){ copyText(D.boundaries[i].script); }
+function sheetBoundary(){ openSheet('sheet-boundary'); }
+function addBoundary(){ const script=document.getElementById('bd-script').value.trim(); if(!script)return;
+  D.boundaries.unshift({situation:document.getElementById('bd-situation').value.trim(),script,used:false});
+  persist(); document.getElementById('bd-situation').value='';document.getElementById('bd-script').value=''; closeSheet('sheet-boundary'); renderBoundaries(); }
+function delBoundary(i){ D.boundaries.splice(i,1); persist(); renderBoundaries(); }
+
+/* ═══════════ BOOT (runs last) ═══════════ */
+(function(){
+  const loaded=Store.load();
+  if(loaded&&loaded.habits)D=deepMerge(seed(),loaded);
+  applyTheme(D.theme||'light');
+  renderAll();
+  nav('today');
+})();
+</script>
+
+<!-- ════ SHEETS ════ -->
+<div class="sheet-ov" id="sheet-onething"><div class="sheet"><div class="grip"></div><div class="sheet-title">My one thing</div>
+  <div class="field"><label>What\u2019s the single most important thing today?</label><input class="input" id="ot-thing" placeholder="Just one thing…"></div>
+  <div class="field"><label>The very first tiny step (2 min)</label><input class="input" id="ot-step" placeholder="e.g. open the document"></div>
+  <button class="btn btn-primary" onclick="saveOneThing()">Set it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-onething')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-focus"><div class="sheet"><div class="grip"></div><div class="sheet-title">Choose my focus</div>
+  <div class="field"><label>The one task</label><input class="input" id="fc-task" placeholder="What deserves your attention?"></div>
+  <div class="field"><label>Why it matters (optional)</label><input class="input" id="fc-why" placeholder="A gentle reason to begin"></div>
+  <button class="btn btn-primary" onclick="saveFocus()">Start focusing</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-focus')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-time"><div class="sheet"><div class="grip"></div><div class="sheet-title">Time check</div>
+  <div class="field"><label>The task</label><input class="input" id="tm-task" placeholder="e.g. reply to emails"></div>
+  <div class="field-2"><div class="field"><label>I guess (min)</label><input class="input" type="number" id="tm-est" placeholder="20"></div>
+  <div class="field"><label>Actually took</label><input class="input" type="number" id="tm-act" placeholder="45"></div></div>
+  <button class="btn btn-primary" onclick="addTime()">Log it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-time')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-waiting"><div class="sheet"><div class="grip"></div><div class="sheet-title">Waiting on…</div>
+  <div class="field"><label>What are you waiting for?</label><input class="input" id="wt-what" placeholder="e.g. reply about the invoice"></div>
+  <div class="field"><label>From whom?</label><input class="input" id="wt-who" placeholder="e.g. Sam"></div>
+  <div class="field"><label>Since</label><input class="input" type="date" id="wt-since"></div>
+  <button class="btn btn-primary" onclick="addWaiting()">Track it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-waiting')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-done"><div class="sheet"><div class="grip"></div><div class="sheet-title">Log a win ✨</div>
+  <div class="field"><label>What did you do? (anything counts)</label><input class="input" id="dn-text" placeholder="e.g. got out of bed, sent that text…"></div>
+  <button class="btn btn-primary" onclick="addDone()">Add it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-done')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-impulse"><div class="sheet"><div class="grip"></div><div class="sheet-title">Pause this impulse</div>
+  <div class="field"><label>What do you feel the urge to do?</label><input class="input" id="im-what" placeholder="e.g. buy those shoes"></div>
+  <div class="field"><label>What\u2019s the feeling behind it?</label><select class="select" id="im-emotion"><option>Bored</option><option>Anxious</option><option>Excited</option><option>Sad</option><option>Stressed</option><option>Celebrating</option><option>Not sure</option></select></div>
+  <button class="btn btn-primary" onclick="addImpulse()">Park it for 24h</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-impulse')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-habit"><div class="sheet"><div class="grip"></div><div class="sheet-title">Anchor a habit ⚓</div>
+  <input type="hidden" id="hb-idx">
+  <div class="field"><label>The tiny habit</label><input class="input" id="hb-name" placeholder="e.g. drink a glass of water"></div>
+  <div class="field"><label>After I already… (your anchor)</label><input class="input" id="hb-anchor" placeholder="e.g. make my coffee"></div>
+  <button class="btn btn-primary" onclick="saveHabit()">Anchor it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-habit')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-project"><div class="sheet"><div class="grip"></div><div class="sheet-title">Add a project</div>
+  <div class="field"><label>Project name</label><input class="input" id="pj-name" placeholder="e.g. Tax return"></div>
+  <div class="field"><label>Status</label><select class="select" id="pj-status"><option>Active</option><option>Waiting</option><option>Someday</option><option>Done</option></select></div>
+  <div class="field"><label>Next action (optional)</label><input class="input" id="pj-next" placeholder="The very next step"></div>
+  <button class="btn btn-primary" onclick="addProject()">Add project</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-project')">Cancel</button>
+</div></div>
+
+
+<div class="sheet-ov" id="sheet-meeting"><div class="sheet"><div class="grip"></div><div class="sheet-title">Prep a meeting</div>
+  <div class="field"><label>Meeting</label><input class="input" id="mt-title" placeholder="e.g. Project kickoff"></div>
+  <div class="field"><label>When (optional)</label><input class="input" id="mt-when" placeholder="e.g. Thu 2pm"></div>
+  <div class="field"><label>My goal for this meeting</label><input class="input" id="mt-goal" placeholder="What does a good outcome look like?"></div>
+  <div class="field"><label>Points to raise (one per line)</label><textarea class="ta" id="mt-points" placeholder="What I need to say or ask…"></textarea></div>
+  <button class="btn btn-primary" onclick="addMeeting()">Save prep</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-meeting')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-oneonone"><div class="sheet"><div class="grip"></div><div class="sheet-title">1-on-1 notes</div>
+  <div class="field"><label>With whom?</label><input class="input" id="oo-person" placeholder="e.g. my manager"></div>
+  <div class="field"><label>Date</label><input class="input" type="date" id="oo-date"></div>
+  <div class="field"><label>Talking points (one per line)</label><textarea class="ta" id="oo-points" placeholder="What I want to raise…"></textarea></div>
+  <div class="field"><label>Follow-ups (optional)</label><input class="input" id="oo-followups" placeholder="What was agreed"></div>
+  <button class="btn btn-primary" onclick="addOneOnOne()">Save notes</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-oneonone')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-careergoal"><div class="sheet"><div class="grip"></div><div class="sheet-title">Career goal</div>
+  <div class="field"><label>The goal</label><input class="input" id="cg-title" placeholder="e.g. Learn to lead a project"></div>
+  <div class="field"><label>Why it matters (optional)</label><input class="input" id="cg-why" placeholder="A reason that motivates you"></div>
+  <button class="btn btn-primary" onclick="addCareerGoal()">Add goal</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-careergoal')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-boundary"><div class="sheet"><div class="grip"></div><div class="sheet-title">Save a script</div>
+  <div class="field"><label>The situation</label><input class="input" id="bd-situation" placeholder="e.g. When asked to skip lunch"></div>
+  <div class="field"><label>What you\u2019ll say</label><textarea class="ta" id="bd-script" placeholder="Your go-to words for this moment…"></textarea></div>
+  <button class="btn btn-primary" onclick="addBoundary()">Save script</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-boundary')">Cancel</button>
+</div></div>
+
+<script>
+document.querySelectorAll('.sheet-ov').forEach(ov=>{ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open');});});
+</script>
+</body>
+</html>
